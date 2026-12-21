@@ -15,14 +15,14 @@
 			"onFail": "error"
 		}
 	},
-	"main": "./dist/textmode.accurate.umd.js",
+	"main": "./dist/textmode.accurate.esm.js",
 	"module": "./dist/textmode.accurate.esm.js",
 	"types": "./dist/types/index.d.ts",
 	"exports": {
 		".": {
 			"types": "./dist/types/index.d.ts",
-			"import": "./dist/textmode.accurate.esm.js",
-			"require": "./dist/textmode.accurate.umd.js"
+			"unpkg": "./dist/textmode.accurate.umd.js",
+			"default": "./dist/textmode.accurate.esm.js"
 		}
 	},
 	"sideEffects": [
@@ -37,12 +37,11 @@
 		"clean": "rm -rf dist",
 		"dev": "textmode-build dev --port 5179 --host",
 		"build:bundle": "textmode-build build",
-		"build:types": "textmode-types build",
+		"build:types": "textmode-types build && textmode-docs links inject",
 		"build": "npm run build:bundle && npm run build:types",
 		"check": "npm run format:check && npm run lint && npm run lint:markdown && npm run typecheck && npm run docs:check && npm run test && npm run build && npm run types:verify",
-		"docs:links:add": "textmode-docs links add",
-		"docs:api:check": "textmode-docs api-check",
-		"docs:check": "textmode-docs check",
+		"docs:api:check": "textmode-docs api-check --forbid-source-api-links",
+		"docs:check": "textmode-docs check --forbid-source-api-links",
 		"docs:dev": "textmode-docs watch",
 		"docs:build": "textmode-docs build",
 		"preview": "textmode-build preview",
@@ -62,16 +61,16 @@
 		"release": "textmode-release release"
 	},
 	"peerDependencies": {
-		"textmode.js": "^0.19.0"
+		"textmode.js": ">=0.20.0-beta.1 <1.0.0"
 	},
 	"devDependencies": {
 		"@textmode/build": "^0.4.0",
 		"@textmode/docs": "^0.7.0",
 		"@textmode/lint": "^0.2.0",
 		"@textmode/release": "^0.3.0",
-		"@textmode/tsconfig": "^0.2.2",
-		"@types/node": "^26.4.1",
-		"textmode.js": "^0.19.0",
+		"@textmode/tsconfig": "^0.4.0",
+		"@types/node": "^26.6.12",
+		"textmode.js": "^0.20.0-beta.1",
 		"typescript": "^6.0.3",
 		"vitest": "^5.0.0"
 	},

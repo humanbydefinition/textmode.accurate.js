@@ -6,7 +6,7 @@
 
 import type { TextmodeConversionContext, TextmodeConversionStrategy, TextmodeShader } from 'textmode.js';
 import type { TextmodePlugin, TextmodePluginContext, Textmodifier } from 'textmode.js';
-import packageJson from '../package.json';
+import packageJson from '../package.json' with { type: 'json' };
 
 import accurateFragmentShader from './shaders/image-to-mrt-accurate.frag?raw';
 
@@ -61,8 +61,6 @@ function createAccurateStrategy(getShader: () => TextmodeShader): TextmodeConver
  *   image.conversionMode('accurate');
  * });
  * ```
- *
- * @see {@link https://code.textmode.art/api/textmode.accurate.js/variables/AccurateConversionPlugin | AccurateConversionPlugin API reference}
  */
 export const AccurateConversionPlugin: TextmodePlugin = {
 	name: packageJson.name,

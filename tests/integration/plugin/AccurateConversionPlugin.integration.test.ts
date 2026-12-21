@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { TextmodeConversionStrategy } from 'textmode.js';
 
-import { AccurateConversionPlugin } from '../../../src';
+import { AccurateConversionPlugin } from '../../../src/index.js';
 
 function createTextmodifierHarness() {
 	let registeredStrategy: TextmodeConversionStrategy | undefined;

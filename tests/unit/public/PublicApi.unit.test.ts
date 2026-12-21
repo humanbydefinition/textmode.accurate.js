@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import packageJson from '../../../package.json';
+import packageJson from '../../../package.json' with { type: 'json' };
 
-import { AccurateConversionPlugin } from '../../../src';
+import { AccurateConversionPlugin } from '../../../src/index.js';
 
 describe('textmode.accurate.js public API unit', () => {
 	it('exports the plugin with the expected name', () => {

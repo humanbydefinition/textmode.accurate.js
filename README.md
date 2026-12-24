@@ -44,6 +44,22 @@ Use it to experiment with accurate conversion while your sketch runs.
 Follow the [official installation guide](https://code.textmode.art/docs/installation) to install
 `textmode.accurate.js` alongside `textmode.js` with npm or browser-ready UMD bundles.
 
+### Migrating script tags
+
+Load the core UMD bundle first and the add-on second. Replace the former bare
+`AccurateConversionPlugin` global with the namespace export. Adjust these paths to your local bundles.
+
+```html
+<script src="./textmode.umd.js"></script>
+<script src="./textmode.accurate.umd.js"></script>
+<script>
+  const t = textmode.create({ plugins: [TextmodeAccurate.AccurateConversionPlugin] });
+  t.draw(() => t.print('A', 0, 0));
+</script>
+```
+
+For ES modules, keep using `import { AccurateConversionPlugin } from 'textmode.accurate.js'`.
+
 ## Next steps
 
 - **[Read the documentation](https://code.textmode.art/)** for core concepts and plugin workflows.

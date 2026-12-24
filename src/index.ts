@@ -101,6 +101,6 @@ export const AccurateConversionPlugin: TextmodePlugin = {
 	},
 };
 
-if (typeof window !== 'undefined') {
-	(window as typeof window & Record<string, unknown>).AccurateConversionPlugin = AccurateConversionPlugin;
-}
+// No browser globals are installed at import time: importing this package must not
+// overwrite properties owned by the host page. Browser consumers use the UMD
+// bundle global namespace or named ESM imports instead.

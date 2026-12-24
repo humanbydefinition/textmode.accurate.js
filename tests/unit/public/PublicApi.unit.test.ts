@@ -22,10 +22,9 @@ describe('textmode.accurate.js public API unit', () => {
 		expect(() => cleanup()).not.toThrow();
 	});
 
-	it('registers the runtime package export on window for UMD consumers', () => {
+	it('does not install browser globals at import time', () => {
 		const umdGlobals = window as typeof window & Record<string, unknown>;
 
-		expect(umdGlobals.AccurateConversionPlugin).toBe(AccurateConversionPlugin);
-		expect(umdGlobals.createAccurateConversionPlugin).toBeUndefined();
+		expect(umdGlobals.AccurateConversionPlugin).toBeUndefined();
 	});
 });
